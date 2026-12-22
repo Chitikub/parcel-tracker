@@ -4,6 +4,7 @@ import { Package } from 'lucide-react'
 import Header from './components/Header'
 import Dashboard from './components/Dashboard'
 import Searchbar from './components/Searchbar'
+import ParcelTable from './components/ParcelTable'
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
         <Header />
         <Dashboard />
         <Searchbar />
+        <ParcelTable />
       </main>
       
   )
