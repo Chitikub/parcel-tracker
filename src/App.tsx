@@ -8,12 +8,20 @@ import ParcelTable from './components/ParcelTable'
 import { getNextStatus, mockData, type Parcel } from './data/mockdata'
 import { LoaderCircle, RefreshCwOff  } from 'lucide-react'
 
+const notificationColors: Record<Parcel['status'], string> = {
+  PENDING: 'bg-amber-600',
+  IN_TRANSIT: 'bg-blue-600',
+  DELIVERED: 'bg-emerald-600',
+}
+
 export default function App() {
 const [parcels, setParcels] = useState<Parcel[]>([])
 const [isLoading, setIsLoading] = useState(true)
 const [error, setError] = useState<Error | null>(null)
 const [searchText, setSearchText] = useState('')
 const [filterStatus, setFilterStatus] = useState<'ALL' | 'PENDING' | 'IN_TRANSIT' | 'DELIVERED'>('ALL')
+const [notification, setNotification] = useState<{id: string,status: Parcel['status']
+} | null>(null)
 
 
 const loadData = useCallback (async (simulateError = false) => {
@@ -59,12 +67,27 @@ const filteredParcels = parcels.filter((parcel) => {
 })
 
 const advanceStatus = (id: string) => {
-  setParcels((current) => current.map((parcel) => {
-    if (parcel.id !== id) return parcel
-    const nextStatus = getNextStatus(parcel.status)
-    return nextStatus ? { ...parcel, status: nextStatus } : parcel
-  }))
+  const parcel = parcels.find((item) => item.id === id)
+  if (!parcel) return
+
+  const nextStatus = getNextStatus(parcel.status)
+  if (!nextStatus) return
+
+  setParcels((current) =>
+    current.map((item) =>
+      item.id === id ? { ...item, status: nextStatus } : item,
+    ),
+  )
+
+  setNotification({ id, status: nextStatus })
 }
+
+useEffect(() => {
+  if (!notification) return
+
+  const timer = window.setTimeout(() => { setNotification(null) }, 3000)
+  return () => clearTimeout(timer)
+}, [notification])
 
 useEffect(() => {
   loadData()
@@ -99,6 +122,14 @@ useEffect(() => {
 ) : (
   <ParcelTable parcels={filteredParcels}
   onAdvanceStatus={advanceStatus}  />
+)}
+{notification && (
+  <div
+    role="status"
+    className={`fixed top-6 right-6 z-50 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-lg ${notificationColors[notification.status]}`}
+  >
+    {notification && `อัปเดต ${notification.id} เป็น ${notification.status} เรียบร้อยแล้ว`}
+  </div>
 )}
       </main>
       
