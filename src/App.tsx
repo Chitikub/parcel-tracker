@@ -13,6 +13,7 @@ const [parcels, setParcels] = useState<Parcel[]>([])
 const [isLoading, setIsLoading] = useState(true)
 const [error, setError] = useState<Error | null>(null)
 const [searchText, setSearchText] = useState('')
+const [filterStatus, setFilterStatus] = useState<'ALL' | 'PENDING' | 'IN_TRANSIT' | 'DELIVERED'>('ALL')
 
 
 const loadData = useCallback (async (simulateError = false) => {
@@ -47,6 +48,16 @@ const searchedParcels = parcels.filter((parcel) => {
   parcel.receiverName.toLocaleLowerCase().includes(query)
 })
 
+
+const filteredParcels = parcels.filter((parcel) => {
+  const matchesSearch = parcel.id.toLocaleLowerCase().includes(query) ||
+    parcel.receiverName.toLocaleLowerCase().includes(query)
+    
+    const matchesStatus = filterStatus === 'ALL' || parcel.status === filterStatus
+    
+  return matchesSearch && matchesStatus
+})
+
 useEffect(() => {
   loadData()
 }, [loadData])
@@ -58,7 +69,7 @@ useEffect(() => {
         onSimulateError={() => void loadData(true)}
          />
         <Dashboard counts={counts} />
-        <Searchbar searchText={searchText} onSearchTextChange={setSearchText} />
+        <Searchbar searchText={searchText} onSearchTextChange={setSearchText} statusFilter={filterStatus} onStatusFilterChange={setFilterStatus} />
         {isLoading ? (
   <div className="mx-auto mt-8 flex max-w-5xl items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8">
     <div className="mx-auto mt-8 flex max-w-5xl items-center justify-center gap-3  border-slate-200 bg-white p-40">
@@ -78,7 +89,7 @@ useEffect(() => {
     </div>
   </div>
 ) : (
-  <ParcelTable parcels={searchedParcels}  />
+  <ParcelTable parcels={filteredParcels}  />
 )}
       </main>
       

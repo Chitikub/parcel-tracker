@@ -13,7 +13,7 @@ export default function Header({ onRefresh, onSimulateError, }: HeaderProps) {
         <div className="mx-auto max-w-5xl">
           <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-200">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-green-500 text-white shadow-md shadow-gray-200">
                   <Package className="size-6" />
                 </div>
                 <div className="flex flex-col gap-1">
