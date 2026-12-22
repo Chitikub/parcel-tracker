@@ -1,5 +1,3 @@
-import React from 'react'
-
 export default function Dashboard({ counts }: { counts: any }) {
   return (
       <div className="flex flex-wrap gap-4 items-center justify-center">

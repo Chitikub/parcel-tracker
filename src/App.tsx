@@ -1,12 +1,10 @@
-import React, { useCallback } from 'react'
-import { useState, useEffect } from 'react'
-import { Package } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
 import Header from './components/Header'
 import Dashboard from './components/Dashboard'
 import Searchbar from './components/Searchbar'
 import ParcelTable from './components/ParcelTable'
 import { getNextStatus, mockData, type Parcel } from './data/mockdata'
-import { LoaderCircle, RefreshCwOff  } from 'lucide-react'
+import { LoaderCircle, RefreshCwOff } from 'lucide-react'
 
 const notificationColors: Record<Parcel['status'], string> = {
   PENDING: 'bg-amber-600',
@@ -50,12 +48,6 @@ const counts = {
 }
 
 const query = searchText.trimEnd().toLocaleLowerCase()
-
-const searchedParcels = parcels.filter((parcel) => {
-  return parcel.id.toLocaleLowerCase().includes(query) ||
-  parcel.receiverName.toLocaleLowerCase().includes(query)
-})
-
 
 const filteredParcels = parcels.filter((parcel) => {
   const matchesSearch = parcel.id.toLocaleLowerCase().includes(query) ||

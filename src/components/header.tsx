@@ -1,5 +1,3 @@
-import React from 'react'
-import { useState, useEffect  } from 'react'
 import { Package } from 'lucide-react'
 
 type HeaderProps = {

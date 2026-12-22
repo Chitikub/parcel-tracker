@@ -1,5 +1,3 @@
-import React from 'react'
-import { useState, useEffect } from 'react'
 import type { Parcel } from '../data/mockdata'
 
 type Props = {
@@ -24,12 +22,10 @@ const actionColors: Record<Parcel['status'], string> = {
   DELIVERED: 'bg-green-400 cursor-not-allowed',
 }
 
-export default function ParcelTable({ parcels, onAdvanceStatus }: Props & { onAdvanceStatus: (id: string) => void }) {
-
-
-  useEffect(() => {
-    
-}, [])
+export default function ParcelTable({
+  parcels,
+  onAdvanceStatus,
+}: Props & { onAdvanceStatus: (id: string) => void }) {
 
   return (
     <div className="mx-auto mt-8 max-w-5xl overflow-x-auto rounded-2xl border border-slate-200/80 shadow-sm">

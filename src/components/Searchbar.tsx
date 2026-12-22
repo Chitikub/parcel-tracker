@@ -1,4 +1,3 @@
-import React from 'react'
 import {Search } from 'lucide-react'
 
 type StatusFilter = 'ALL' | 'PENDING' | 'IN_TRANSIT' | 'DELIVERED'
