@@ -2,7 +2,12 @@ import React from 'react'
 import { useState, useEffect  } from 'react'
 import { Package } from 'lucide-react'
 
-export default function Header() {
+type HeaderProps = {
+  onRefresh: () => void 
+  onSimulateError: () => void
+}
+
+export default function Header({ onRefresh, onSimulateError, }: HeaderProps) {
   return (
     <main className=" px-4 py-6 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl">
@@ -21,10 +26,10 @@ export default function Header() {
                 </div>
               </div>
               <div className="flex gap-3">
-              <button className="btn btn-soft btn-error">
+              <button onClick={onSimulateError} className="btn btn-soft btn-error">
             Error
           </button>
-          <button className="btn btn-soft btn-warning">รีเฟรชข้อมูล</button>
+          <button  onClick={onRefresh} className="btn btn-soft btn-warning">รีเฟรชข้อมูล</button>
           </div>
           </header>
         </div>
