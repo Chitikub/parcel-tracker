@@ -12,6 +12,8 @@ export default function App() {
 const [parcels, setParcels] = useState<Parcel[]>([])
 const [isLoading, setIsLoading] = useState(true)
 const [error, setError] = useState<Error | null>(null)
+const [searchText, setSearchText] = useState('')
+
 
 const loadData = useCallback (async (simulateError = false) => {
   setIsLoading(true)
@@ -31,16 +33,23 @@ const loadData = useCallback (async (simulateError = false) => {
   }
 },[])
 
-useEffect(() => {
-  loadData()
-}, [loadData])
-
 const counts = {
   total: parcels.length,
   pending: parcels.filter((parcel) => parcel.status === 'PENDING').length,
   inTransit: parcels.filter((parcel) => parcel.status === 'IN_TRANSIT').length,
   delivered: parcels.filter((parcel) => parcel.status === 'DELIVERED').length,
 }
+
+const query = searchText.trimEnd().toLocaleLowerCase()
+
+const searchedParcels = parcels.filter((parcel) => {
+  return parcel.id.toLocaleLowerCase().includes(query) ||
+  parcel.receiverName.toLocaleLowerCase().includes(query)
+})
+
+useEffect(() => {
+  loadData()
+}, [loadData])
 
   return (
     <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
@@ -49,7 +58,7 @@ const counts = {
         onSimulateError={() => void loadData(true)}
          />
         <Dashboard counts={counts} />
-        <Searchbar />
+        <Searchbar searchText={searchText} onSearchTextChange={setSearchText} />
         {isLoading ? (
   <div className="mx-auto mt-8 flex max-w-5xl items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8">
     <div className="mx-auto mt-8 flex max-w-5xl items-center justify-center gap-3  border-slate-200 bg-white p-40">
@@ -69,7 +78,7 @@ const counts = {
     </div>
   </div>
 ) : (
-  <ParcelTable parcels={parcels} />
+  <ParcelTable parcels={searchedParcels}  />
 )}
       </main>
       
