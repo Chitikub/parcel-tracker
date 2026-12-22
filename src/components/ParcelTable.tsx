@@ -18,7 +18,13 @@ const statusLabels: Record<Parcel['status'], string> = {
   DELIVERED: 'จัดส่งสำเร็จ',
 }
 
-export default function ParcelTable({ parcels }: Props) {
+const actionColors: Record<Parcel['status'], string> = {
+  PENDING: 'bg-amber-500 hover:bg-amber-600',
+  IN_TRANSIT: 'bg-blue-600 hover:bg-blue-700',
+  DELIVERED: 'bg-green-400 cursor-not-allowed',
+}
+
+export default function ParcelTable({ parcels, onAdvanceStatus }: Props & { onAdvanceStatus: (id: string) => void }) {
 
 
   useEffect(() => {
@@ -49,8 +55,15 @@ export default function ParcelTable({ parcels }: Props) {
                             {statusLabels[parcel.status]}
                         </span>
                     </td>
-                    <td className="py-3 px-12 text-sm text-slate-600 text-right">
-                        <button className="btn btn-success rounded-full text-white"> Test</button>
+                    <td className="py-3 px-12 text-sm text-slate-600 text-right ">
+                        <button 
+                           className={`rounded-full px-4 py-2 text-sm font-semibold text-white transition ${actionColors[parcel.status]}`}
+                            onClick={() => onAdvanceStatus(parcel.id)}
+                        >
+                            {parcel.status === 'PENDING' && 'เริ่มจัดส่ง'}
+                            {parcel.status === 'IN_TRANSIT' && 'จัดส่งสำเร็จ'}
+                            {parcel.status === 'DELIVERED' && 'เสร็จสิ้น'}
+                        </button>
                     </td>
                 </tr>
             ))}

@@ -26,10 +26,12 @@ export default function Header({ onRefresh, onSimulateError, }: HeaderProps) {
                 </div>
               </div>
               <div className="flex gap-3">
-              <button onClick={onSimulateError} className="btn btn-soft btn-error">
+              <button onClick={onSimulateError} className="btn btn-soft btn-error text-sm font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 active:scale-[0.98] transition cursor-pointer">
             Error
           </button>
-          <button  onClick={onRefresh} className="btn btn-soft btn-warning">รีเฟรชข้อมูล</button>
+          <button  onClick={onRefresh} className="btn btn-soft btn-warning text-sm font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-xl hover:bg-amber-100 active:scale-[0.98] transition cursor-pointer">
+            รีเฟรชข้อมูล
+          </button>
           </div>
           </header>
         </div>

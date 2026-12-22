@@ -9,6 +9,12 @@ export interface Parcel {
     status: ParcelStatus;
 }
 
+export function getNextStatus(status: ParcelStatus): ParcelStatus | null {
+  if (status === 'PENDING') return 'IN_TRANSIT'
+  if (status === 'IN_TRANSIT') return 'DELIVERED'
+  return null
+}
+
 // สร้าง mock data สำหรับพัสดุ
 export const mockData: Parcel[] = [
     {

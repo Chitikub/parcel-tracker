@@ -5,7 +5,7 @@ import Header from './components/Header'
 import Dashboard from './components/Dashboard'
 import Searchbar from './components/Searchbar'
 import ParcelTable from './components/ParcelTable'
-import { mockData, type Parcel } from './data/mockdata'
+import { getNextStatus, mockData, type Parcel } from './data/mockdata'
 import { LoaderCircle, RefreshCwOff  } from 'lucide-react'
 
 export default function App() {
@@ -58,12 +58,20 @@ const filteredParcels = parcels.filter((parcel) => {
   return matchesSearch && matchesStatus
 })
 
+const advanceStatus = (id: string) => {
+  setParcels((current) => current.map((parcel) => {
+    if (parcel.id !== id) return parcel
+    const nextStatus = getNextStatus(parcel.status)
+    return nextStatus ? { ...parcel, status: nextStatus } : parcel
+  }))
+}
+
 useEffect(() => {
   loadData()
 }, [loadData])
 
   return (
-    <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-8">
+    <main className="min-h-screen px-4 py-6 sm:px-6 lg:px-8 bg-[#F5F7FA]">
         <Header 
         onRefresh={() => loadData()}
         onSimulateError={() => void loadData(true)}
@@ -89,7 +97,8 @@ useEffect(() => {
     </div>
   </div>
 ) : (
-  <ParcelTable parcels={filteredParcels}  />
+  <ParcelTable parcels={filteredParcels}
+  onAdvanceStatus={advanceStatus}  />
 )}
       </main>
       
